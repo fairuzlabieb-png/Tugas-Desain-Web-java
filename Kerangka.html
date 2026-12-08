@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Web</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- CSS Library AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: auto;
+            width: 100%;
+            max-width: 1200px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 12pt;
+            color: #333444;
+            background-color: #ffffff;
+        }
+
+        .kepala {
+            background-color: #f4f4f4;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid rgb(145, 58, 58);
+        }
+
+        .kepala h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .menu {
+            background-color: rgb(145, 58, 58);
+            padding: 10px;
+        }
+
+        .menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .menu ul li {
+            margin: 5px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: white;
+            padding: 10px 15px;
+            display: block;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background-color: #333444;
+            border-radius: 5px;
+        }
+
+        .samping {
+            width: 28%;
+            float: left;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .samping .profil {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+            margin: auto;
+        }
+
+        .samping h3 {
+            text-align: center;
+        }
+
+        .tengah {
+            width: 72%;
+            float: left;
+            padding: 20px;
+        }
+
+        .konten-card {
+            background-color: #f8f8f8;
+            border-left: 4px solid rgb(145, 58, 58);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .kaki {
+            clear: both;
+            background-color: #333444;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .kaki h3 {
+            margin: 0 0 8px;
+        }
+
+        @media only screen and (max-width: 576px) {
+            .samping,
+            .tengah {
+                width: 100%;
+                float: none;
+            }
+
+            .menu a {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="kepala" id="beranda" data-aos="fade-down">
+        <h1>Header</h1>
+    </header>
+
+    <nav class="menu" aria-label="Menu navigasi">
+        <ul>
+            <li><a href="#beranda" class="active">Beranda</a></li>
+            <li><a href="#profil">Profil</a></li>
+            <li><a href="#artikel">Artikel</a></li>
+            <li><a href="#porto">Porto</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <aside class="samping" id="profil" data-aos="fade-right">
+        <h3>Tentang Penulis</h3>
+        <img src="alif.JPEG" class="profil" alt="Foto profil penulis">
+        <p>baik, ganteng, idaman, soleh, masyaallah, crazyrich, josjis, sukses, karir melambung tinggi, softspoken, greenflag.</p>
+    </aside>
+
+    <main class="tengah" id="artikel">
+        <h3 data-aos="fade-up">Konten</h3>
+
+        <section class="konten-card" data-aos="fade-up">
+            <h4>Artikel</h4>
+            <p>Selamat datang di halaman website latihan. Bagian ini dapat digunakan untuk menampilkan artikel, informasi, atau materi yang ingin dibagikan.</p>
+        </section>
+
+        <section class="konten-card" id="porto" data-aos="fade-up">
+            <h4>Portofolio</h4>
+            <p>Bagian portofolio dapat berisi hasil karya, proyek, atau pengalaman yang ingin ditampilkan oleh penulis.</p>
+        </section>
+    </main>
+
+    <footer class="kaki" id="kontak" data-aos="fade-up">
+        <h3>Footer</h3>
+        <p>© <span id="tahun"></span> Latihan Web</p>
+    </footer>
+
+    <!-- JavaScript Library AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- JavaScript custom -->
+    <script>
+        // Mengaktifkan animasi AOS ketika elemen muncul saat halaman di-scroll.
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Menampilkan tahun secara otomatis pada bagian footer.
+        document.getElementById("tahun").innerHTML = new Date().getFullYear();
+
+        // Menandai menu yang diklik sebagai menu aktif.
+        const menuLinks = document.querySelectorAll(".menu a");
+
+        menuLinks.forEach(function(link) {
+            link.addEventListener("click", function() {
+                menuLinks.forEach(function(item) {
+                    item.classList.remove("active");
+                });
+
+                this.classList.add("active");
+            });
+        });
+    </script>
+</body>
+</html>
